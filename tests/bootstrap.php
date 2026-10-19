@@ -11,15 +11,15 @@ if (!class_exists('Scope')) {
 
 $runtime = getenv('FI_RUNTIME') ?: 'revolt';
 $class = 'FiberInterop\\' . ucfirst($runtime) . '\\Adapter';
-async\setup(new $class());
+fiber\setup(new $class());
 
 $driver = getenv('FI_DRIVER') ?: 'generic';
 if ($driver === 'generic') {
-    async\pg\setup(new async\pg\SocketDriver());
-} elseif (async\pg\Registry::$candidates === []) {
-    fwrite(STDERR, "No native async\\pg driver registered for $runtime\n");
+    fiber\pg\setup(new fiber\pg\SocketDriver());
+} elseif (fiber\pg\Registry::$candidates === []) {
+    fwrite(STDERR, "No native fiber\\pg driver registered for $runtime\n");
     exit(1);
 }
-fwrite(STDERR, "runtime=$runtime driver=" . get_class(async\pg\driver()) . "\n");
+fwrite(STDERR, "runtime=$runtime driver=" . get_class(fiber\pg\driver()) . "\n");
 
 define('PG_DSN', getenv('PG_DSN') ?: 'host=127.0.0.1 port=15432 user=fi password=fi dbname=fi');

@@ -1,12 +1,12 @@
 <?php
 
-namespace async\pg;
+namespace fiber\pg;
 
 /**
- * Runs queries for async\pg\start().
+ * Runs queries for fiber\pg\start().
  *
  * start() must send the query (or queue it behind the connection's in-flight query) before it
- * returns, and give back something async\await() accepts (repeatable, by several awaiters) that
+ * returns, and give back something fiber\await() accepts (repeatable, by several awaiters) that
  * resolves to what pg_query($c, $sql) would return, or pg_query_params($c, $sql, $params) when
  * $params is not null, with pg_last_error($c) set as those would leave it. prepare() and
  * execute() are the same for pg_prepare($c, $name, $sql) and pg_execute($c, $name, $params).

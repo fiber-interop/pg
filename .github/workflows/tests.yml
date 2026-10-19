@@ -53,7 +53,7 @@ jobs:
         working-directory: work/pg
         run: composer update --no-interaction --no-progress
 
-      # No adapter ships a native async\pg driver, so SocketDriver is the only pass.
+      # No adapter ships a native fiber\pg driver, so SocketDriver is the only pass.
       - name: Tests
         working-directory: work/pg
         run: FI_DRIVER=generic vendor/bin/phpunit

@@ -1,10 +1,10 @@
 <?php
 
-namespace async\pg;
+namespace fiber\pg;
 
 /**
  * The default driver: pg_send_query()/pg_send_query_params(), then the task waits with
- * async\readable() on pg_socket() until libpq has the whole reply. A real file descriptor, so
+ * fiber\readable() on pg_socket() until libpq has the whole reply. A real file descriptor, so
  * no polling. libpq allows one query in flight per connection: a query started while another
  * is running on the same connection is queued and sent when that one completes.
  */
@@ -42,9 +42,9 @@ final class SocketDriver implements Driver
         $prev = $this->tail[$c] ?? null;
         $this->tail[$c] = $q;
         $sent = $prev === null && $send();
-        \async\go(function () use ($c, $send, $q, $prev, $sent) {
+        \fiber\go(function () use ($c, $send, $q, $prev, $sent) {
             if ($prev !== null) {
-                \async\await($prev);
+                \fiber\await($prev);
                 $sent = $send();
             }
             try {
@@ -64,7 +64,7 @@ final class SocketDriver implements Driver
     {
         $sock = \pg_socket($c);
         while (\pg_consume_input($c) && \pg_connection_busy($c)) {
-            \async\readable($sock);
+            \fiber\readable($sock);
         }
         $last = false;
         while (($r = \pg_get_result($c)) !== false) {

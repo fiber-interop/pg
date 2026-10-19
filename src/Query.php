@@ -1,9 +1,9 @@
 <?php
 
-namespace async\pg;
+namespace fiber\pg;
 
 /**
- * The awaitable returned by SocketDriver::start(): a minimal then-able, which async\await()
+ * The awaitable returned by SocketDriver::start(): a minimal then-able, which fiber\await()
  * accepts on every adapter. Settles once; then() after settling calls back immediately.
  */
 final class Query
